@@ -1,0 +1,18 @@
+{
+  "name": "prompt-vault-lab",
+  "env": {
+    "preview": {},
+    "production": {}
+  },
+  "deploy": {
+    "install": "npm ci --no-audit --no-fund",
+    "build": "npm run build:amplify",
+    "output_directory": ".amplify"
+  },
+  "backend": {
+    "database": {
+      "maxBackendCapacityUnits": 1,
+      "backupRetentionDays": 1
+    }
+  }
+}
