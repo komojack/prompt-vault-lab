@@ -1,0 +1,14 @@
+# Operator tools and local state are used before upload.
+.tools/
+tools/
+.task_tmp/
+.secrets/
+.env*
+.agent/sessions/
+.agent/memory/
+.agent/skills/
+amplify.local.json
+reports/
+.next/
+.amplify/
+*.tsbuildinfo
