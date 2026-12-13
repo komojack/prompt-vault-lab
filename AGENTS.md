@@ -4,7 +4,7 @@
 
 - 始终明确目标是 `preview` 还是 `production`；生产发布、资源删除、数据清理等有影响的操作，必须先展示目标并取得明确确认。
 - 先完成本地检查 `npm run check`，再发布 Preview；Preview 验收通过后才发布 Production。
-- 命令在项目根目录执行。Windows PowerShell 5.1 不支持 `&&`，多条命令分开执行；避免用 `cd` 拼命令。
+- 命令在项目根目录执行，运行环境是 Amazon Linux 2023 的 Bash；不要使用 PowerShell 语法或 Windows 盘符。
 - 部署命令耗时较长（首次约数分钟），超时不等于失败，先用 `aws amplifygen3 deployment get/list` 核对状态，不要重复部署。
 - 已应用的迁移不得修改、改名或删除；结构变化通过新增迁移表达，回滚不删除迁移。
 - 业务数据访问使用登录用户身份，保持 RLS 生效；健康接口只报告应用健康与版本。

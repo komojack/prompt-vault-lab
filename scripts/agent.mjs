@@ -29,7 +29,7 @@ try {
         '--builtin-tools', 'shell,read,write,edit',
         '--memory', 'off',
         '--set', `session=${JSON.stringify({ dir: path.join(root, '.agent/sessions') })}`,
-        '--instructions', `遵循项目 AGENTS.md 和官方 Amplify Skill。每项云端结果必须有实际回执，验收失败先报告并定位。当前项目根目录的绝对路径是 ${root.replaceAll('\\', '/')}。读取项目文件时，必须把相对路径拼接到此根目录，传入包含盘符的绝对路径；技能参考文件从其技能目录解析为绝对路径。Windows 上 shell 工具运行在 Windows PowerShell 5.1：不要用 && 连接命令，多条命令用 ; 分隔或分开执行；命令失败时不要重复执行同一条命令，连续失败就停止并报告。项目依赖已安装，不要执行 npm install。不要执行 aws login 等需要浏览器交互的登录命令；app list 能正常返回（包括 No apps found）即表示登录有效。部署命令耗时长，shell 调用要传 timeout 600；命令超时不等于失败，先用 amplifygen3 deployment get 核对。不要执行 npm run agent:preview 等会启动新 Strands 会话的命令。验证通过前不要修改 docs/VALIDATION.md，记录必须使用本次回执的真实值。`,
+        '--instructions', `遵循项目 AGENTS.md 和官方 Amplify Skill。每项云端结果必须有实际回执，验收失败先报告并定位。当前项目根目录的绝对路径是 ${root.replaceAll('\\', '/')}。读取项目文件时，把相对路径拼接到该根目录并使用绝对路径；技能参考文件从技能目录解析。运行环境是 Amazon Linux 2023 和 Bash，不使用 PowerShell、Windows 盘符或 Prepare-Lab.ps1。依赖已经安装，不要执行 npm install。AWS 凭证来自 EC2 实例角色，不执行 aws login，不设置 AWS_PROFILE，不写静态访问密钥。Amplify 与 Bedrock 区域取 AWS_REGION。部署前先完成 npm run check。不要执行 npm run agent:preview 等会启动新 Strands 会话的命令。验证通过前不要修改 docs/VALIDATION.md，记录必须使用本次回执的真实值。`,
         ...(recommendedModel && !passthrough.some((value) => value === '--model' || value.startsWith('--model=')) ? ['--model', recommendedModel] : []),
         ...(online.strandsEffort && !passthrough.some((value) => value === '--effort' || value.startsWith('--effort=')) ? ['--effort', online.strandsEffort] : []),
         ...passthrough,
