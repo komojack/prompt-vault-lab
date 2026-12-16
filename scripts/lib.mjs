@@ -82,7 +82,7 @@ export function parseArgs(argv = process.argv.slice(2)) {
   const result = {}
   for (let i = 0; i < argv.length; i++) {
     const part = argv[i]
-    if (!part.startsWith('--')) throw new Error(`不支持的参数：${part}`)
+    if (!part.startsWith('--')) throw new Error(`不支持的参数：${part}。请检查选项名是否拼错，或 npm run 后面是否少了 --。`)
     const key = part.slice(2)
     result[key] = argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[++i] : true
   }

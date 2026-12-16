@@ -3,7 +3,13 @@ import { createClient } from '@aws-amplifygen3/backend-client-js'
 import { randomUUID } from 'node:crypto'
 import { existsSync } from 'node:fs'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { root, readJson, awsBinary, run } from './lib.mjs'
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  console.error('backend-acceptance.mjs 是库模块，不能直接执行。请运行：npm run verify:backend -- --env preview（npm run 后要有 --）。')
+  process.exit(1)
+}
 
 export async function backendTarget(args) {
   if (args.local) {
